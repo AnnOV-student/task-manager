@@ -1,0 +1,32 @@
+{% extends "tasks/base.html" %} 
+ 
+{% block content %} 
+<div class="row"> 
+    <div class="col-md-12"> 
+        <h1>Task List</h1> 
+        <p>Total tasks: {{ tasks.count }}</p> 
+ 
+        {% if tasks %} 
+            <div class="row"> 
+            {% for task in tasks %} 
+                <div class="col-md-4 mb-4"> 
+                    <div class="card"> 
+                        <div class="card-body"> 
+                            <h5 class="card-title">{{ task.title }}</h5> 
+                            <span class="badge {% if task.status == 'done' %}bg-success{% else %}bg-warning{% endif %}"> 
+                                {{ task.get_status_display }} 
+                            </span> 
+                            {% if task.category %} 
+                                <span class="badge bg-info">{{ task.category }}</span> 
+                            {% endif %} 
+                        </div> 
+                    </div> 
+                </div> 
+            {% endfor %} 
+            </div> 
+        {% else %} 
+            <div class="alert alert-info">No tasks found.</div> 
+        {% endif %} 
+    </div> 
+</div> 
+{% endblock %} 
